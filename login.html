@@ -31,4 +31,116 @@ h1{font-size:42px;margin:0} .sub{font-size:24px;color:#BFE0FF;margin:6px 0 8px} 
 <div><div class="ic">🌐</div>Explorer<br>le monde</div>
 </div>
 </body>
-</html>
+</html><!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FasoMind - Connexion</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:#021B8F;color:white;text-align:center;padding:14px 20px 24px}
+.top{display:flex;justify-content:flex-end} .langBtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.5);color:white;padding:8px 14px;border-radius:99px;font-size:15px}
+.langBox{display:none;background:white;color:#111;border-radius:16px;padding:10px;text-align:left;max-height:300px;overflow:auto;margin-top:8px} .langBox input{width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;font-size:16px} .langOpt{padding:11px 8px;border-bottom:1px solid #eee;font-size:16px}
+.logo{width:150px;height:150px;margin:30px auto 14px;background:#0A6CFF;border-radius:28px;display:flex;align-items:center;justify-content:center;font-size:90px}
+h1{font-size:42px;margin:0} .sub{font-size:24px;color:#BFE0FF;margin:6px 0 8px} .sub b{color:#7ED7FF} .line{width:90px;height:4px;background:#4FC3FF;border-radius:99px;margin:10px auto 14px}
+.desc{font-size:16px;line-height:1.5;color:#D6E9FF;max-width:360px;margin:0 auto 28px}
+.btn{display:block;width:100%;max-width:380px;margin:0 auto 12px;padding:16px;border-radius:16px;font-size:19px;font-weight:900;text-decoration:none}
+.white{background:white;color:#0A1A5E} .blue{background:#0A6CFF;color:white} .outline{background:transparent;color:white;border:1px solid white}
+.feats{max-width:380px;margin:26px auto 0;background:rgba(255,255,255,.08);border-radius:22px;display:flex;justify-content:space-between;padding:16px 10px}
+.feats div{flex:1;font-size:13px} .ic{width:54px;height:54px;margin:0 auto 8px;background:rgba(255,255,255,.15);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px}
+</style>
+</head>
+<body>
+<div class="top"><button class="langBtn" onclick="document.getElementById('langs').style.display=document.getElementById('langs').style.display=='block'?'none':'block'">🌐 <span id="langLabel">Langue</span> ⌄</button></div>
+<div class="langBox" id="langs">
+<input id="searchLang" placeholder="🔍 Rechercher ta langue..." oninput="filterLang()">
+<div id="listLang"></div>
+</div>
+
+<div class="logo">F🤖</div>
+<h1>FasoMind</h1>
+<div class="sub" id="t1">Connecte-toi au <b>monde</b></div>
+<div class="line"></div>
+<p class="desc" id="t2">Partage, découvre, échange et fais-toi de nouveaux amis partout dans le monde.</p>
+<a class="btn white" href="accueil.html" id="t3">G Continuer avec Google</a>
+<a class="btn blue" href="inscription.html" id="t4">Créer un compte</a>
+<a class="btn outline" href="accueil.html" id="t5">Se connecter</a>
+<div class="feats">
+<div><div class="ic">✨</div><span id="f1">Découvrir l'IA</span></div>
+<div><div class="ic">👥</div><span id="f2">Rencontrer des amis</span></div>
+<div><div class="ic">▶️</div><span id="f3">Partager des vidéos</span></div>
+<div><div class="ic">🌐</div><span id="f4">Explorer le monde</span></div>
+</div>
+
+<script>
+const LANGS=[
+["Français","fr","Connecte-toi au monde","Partage, découvre, échange et fais-toi de nouveaux amis partout dans le monde.","Continuer avec Google","Créer un compte","Se connecter","Découvrir l'IA","Rencontrer des amis","Partager des vidéos","Explorer le monde","Langue"],
+["English","en","Connect to the world","Share, discover, chat and make new friends all over the world.","Continue with Google","Create an account","Log in","Discover AI","Meet friends","Share videos","Explore the world","Language"],
+["Mooré","mos","Bãng-y ne yãnga","Zaka, bãng, gõam la bãng-y ne zo-nongse fãa yĩnga.","Tũm ne Google","Naana yõor","Kẽe","Bãng AI","Bãng zo-nongse","Zaka video","Bãng yãnga","Gõamde"],
+["Dioula / Bambara","bm","I ka don diɲɛ la","I ka tila, i ka ye, i ka kuma ani i ka teri kura sɔrɔ diɲɛ bɛɛ la.","T'a fɛ ni Google ye","Konti kura dabila","Don","AI dɔn","Teriw sɔrɔ","Video tila","Diɲɛ sɛgɛsɛgɛ","Kan"],
+["Fulfulde / Peul","ff","Hokkondir e aduna","Renndin, yi'i, yeewtid e waɗa sehilaaɓe kesi e aduna fof.","Jokku e Google","Sosu konte","Naat","Yiytu AI","Hawru e sehilaaɓe","Renndin wideyooji","Yi'i aduna","Ɗemngal"],
+["Español","es","Conéctate al mundo","Comparte, descubre, conversa y haz nuevos amigos en todo el mundo.","Continuar con Google","Crear una cuenta","Iniciar sesión","Descubrir la IA","Conocer amigos","Compartir videos","Explorar el mundo","Idioma"],
+["Português","pt","Conecte-se ao mundo","Compartilhe, descubra, converse e faça novos amigos em todo o mundo.","Continuar com Google","Criar uma conta","Entrar","Descobrir a IA","Conhecer amigos","Compartilhar vídeos","Explorar o mundo","Idioma"],
+["العربية","ar","اتصل بالعالم","شارك واكتشف وتحدث وكون أصدقاء جدد في كل العالم.","متابعة مع Google","إنشاء حساب","تسجيل الدخول","اكتشف الذكاء الاصطناعي","قابل أصدقاء","شارك فيديوهات","استكشف العالم","اللغة"],
+["中文","zh","连接世界","分享、发现、交流，在世界各地结交新朋友。","使用 Google 继续","创建账号","登录","发现 AI","认识朋友","分享视频","探索世界","语言"],
+["हिन्दी","hi","दुनिया से जुड़ें","दुनिया भर में शेयर करें, खोजें, बात करें और नए दोस्त बनाएं।","Google से जारी रखें","खाता बनाएं","लॉग इन करें","AI खोजें","दोस्तों से मिलें","वीडियो शेयर करें","दुनिया एक्सप्लोर करें","भाषा"],
+["Kiswahili","sw","Ungana na dunia","Shiriki, gundua, zungumza na fanya marafiki wapya kote duniani.","Endelea na Google","Fungua akaunti","Ingia","Gundua AI","Kutana na marafiki","Shiriki video","Gundua dunia","Lugha"],
+["Deutsch","de","Verbinde dich mit der Welt","Teile, entdecke, chatte und finde neue Freunde auf der ganzen Welt.","Mit Google fortfahren","Konto erstellen","Anmelden","KI entdecken","Freunde treffen","Videos teilen","Welt entdecken","Sprache"],
+["Italiano","it","Connettiti al mondo","Condividi, scopri, chatta e fai nuove amicizie in tutto il mondo.","Continua con Google","Crea un account","Accedi","Scopri l'IA","Incontra amici","Condividi video","Esplora il mondo","Lingua"],
+["Русский","ru","Подключись к миру","Делись, открывай, общайся и находи новых друзей по всему миру.","Продолжить с Google","Создать аккаунт","Войти","Открыть ИИ","Встретить друзей","Делиться видео","Исследовать мир","Язык"],
+["Türkçe","tr","Dünyaya bağlan","Dünyanın her yerinde paylaş, keşfet, sohbet et ve yeni arkadaşlar edin.","Google ile devam et","Hesap oluştur","Giriş yap","Yapay zekayı keşfet","Arkadaşlarla tanış","Video paylaş","Dünyayı keşfet","Dil"],
+["Kinyarwanda","rw","Huza n'isi","Sangira, vumbura, ganira kandi ugire inshuti nshya ku isi hose.","Komeza na Google","Fungura konti","Injira","Vumbura AI","Hura n'inshuti","Sangira video","Shakisha isi","Ururimi"],
+["Hausa","ha","Haɗa da duniya","Raba, gano, yi hira kuma ka yi sabbin abokai a duk duniya.","Ci gaba da Google","Ƙirƙiri asusu","Shiga","Gano AI","Haɗu da abokai","Raba bidiyo","Bincika duniya","Harshe"],
+["Yorùbá","yo","Sopọ̀ mọ́ ayé","Pin, ṣawari, sọ̀rọ̀ kí o sì ṣe ọ̀rẹ́ tuntun káàkiri ayé.","Tẹ̀síwájú pẹ̀lú Google","Ṣẹ̀dá àkọọ́lẹ̀","Wọlé","Ṣawari AI","Pàdé ọ̀rẹ́","Pin fidio","Ṣawari ayé","Èdè"],
+["Igbo","ig","Jikọọ na ụwa","Kekọrịta, chọpụta, kparịta ụka ma mee ndị enyi ọhụrụ n'ụwa niile.","Gaa n'ihu na Google","Mepụta akaụntụ","Banye","Chọpụta AI","Zute ndị enyi","Kekọrịta vidiyo","Chọgharịa ụwa","Asụsụ"],
+["Lingala","ln","Mibongisa na mokili","Kabola, luka, solola mpe sala baninga ya sika na mokili mobimba.","Koba na Google","Sala konti","Kota","Luka AI","Kutana na baninga","Kabola video","Luka mokili","Lokota"],
+["Wolof","wo","Jàppale ak àddina","Séddoo, xool, waxtan te defar xarit yu bees ci àddina bépp.","Kontine ak Google","Sos kont","Dugg","Xool AI","Daje ak xarit","Séddoo video","Xool àddina","Làkk"],
+["Twi / Akan","tw","Fa wo ho hyɛ wiase mu","Kyɛ, hwehwɛ, nkasa na yɛ adamfo foforo wɔ wiase nyinaa mu.","Toa so ne Google","Bɔ akontaabu","Kɔ mu","Hwehwɛ AI","Hyia adamfo","Kyɛ video","Hwehwɛ wiase","Kasa"],
+["Amharic","am","ከዓለም ጋር ተገናኝ","በዓለም ዙሪያ አካፍል፣ አግኝ፣ ተወያይ እና አዲስ ጓደኞች አግኝ።","በ Google ቀጥል","መለያ ፍጠር","ግባ","AI አግኝ","ጓደኞች አግኝ","ቪዲዮ አካፍል","ዓለምን ዳስስ","ቋንቋ"],
+["Somali","so","Ku xidhnow dunida","La wadaag, ogow, sheekeyso oo samee saaxiibo cusub oo dunida oo dhan.","Ku sii wad Google","Samee akoon","Gal","Ogow AI","La kulmi saaxiibo","La wadaag muuqaalo","Sahamiyay dunida","Luuqad"],
+["Zulu","zu","Xhumana nomhlaba","Yabelana, thola, xoxa futhi wenze abangane abasha emhlabeni wonke.","Qhubeka ne-Google","Dala i-akhawunti","Ngena","Thola i-AI","Hlangana nabangane","Yabelana ngamavidiyo","Hlola umhlaba","Ulimi"],
+["Shona","sn","Batanidza nenyika","Goverana, tsvaga, taura uye ita shamwari itsva pasi rese.","Enderera neGoogle","Gadzira account","Pinda","Tsvaga AI","Sangana neshamwari","Goverana mavhidhiyo","Ongorora nyika","Mutauro"],
+["Malagasy","mg","Mifandray amin'izao tontolo izao","Zarao, fantaro, miresaha ary manaova namana vaovao manerana izao tontolo izao.","Tohizo amin'ny Google","Mamorona kaonty","Midira","Fantaro ny AI","Mihaona amin'ny namana","Zarao ny horonantsary","Tadiavo izao tontolo izao","Fiteny"],
+["Kreyòl Ayisyen","ht","Konekte ak mond lan","Pataje, dekouvri, pale epi fè nouvo zanmi toupatou nan mond lan.","Kontinye ak Google","Kreye yon kont","Konekte","Dekouvri AI","Rankontre zanmi","Pataje videyo","Eksplore mond lan","Lang"],
+["Nederlands","nl","Verbind met de wereld","Deel, ontdek, chat en maak nieuwe vrienden over de hele wereld.","Doorgaan met Google","Account aanmaken","Inloggen","AI ontdekken","Vrienden ontmoeten","Video's delen","Wereld verkennen","Taal"],
+["Polski","pl","Połącz się ze światem","Udostępniaj, odkrywaj, rozmawiaj i poznawaj nowych przyjaciół na całym świecie.","Kontynuuj z Google","Utwórz konto","Zaloguj się","Odkryj AI","Poznaj znajomych","Udostępniaj filmy","Odkrywaj świat","Język"],
+["Українська","uk","Підключись до світу","Ділись, відкривай, спілкуйся та знаходь нових друзів по всьому світу.","Продовжити з Google","Створити акаунт","Увійти","Відкрити ШІ","Зустріти друзів","Ділитись відео","Досліджувати світ","Мова"],
+["日本語","ja","世界とつながろう","世界中で共有して、発見して、話して、新しい友達を作ろう。","Googleで続ける","アカウントを作成","ログイン","AIを発見","友達に出会う","動画を共有","世界を探索","言語"],
+["한국어","ko","세상과 연결하세요","전 세계에서 공유하고, 발견하고, 대화하고, 새 친구를 사귀세요.","Google로 계속하기","계정 만들기","로그인","AI 발견하기","친구 만나기","동영상 공유하기","세상 탐색하기","언어"],
+["Tiếng Việt","vi","Kết nối với thế giới","Chia sẻ, khám khám phá, trò chuyện và kết bạn mới khắp thế giới.","Tiếp tục với Google","Tạo tài khoản","Đăng nhập","Khám phá AI","Gặp gỡ bạn bè","Chia sẻ video","Khám phá thế giới","Ngôn ngữ"],
+["Bahasa Indonesia","id","Terhubung ke dunia","Bagikan, temukan, ngobrol, dan berteman baru di seluruh dunia.","Lanjutkan dengan Google","Buat akun","Masuk","Temukan AI","Bertemu teman","Bagikan video","Jelajahi dunia","Bahasa"],
+["Tagalog / Filipino","tl","Kumonekta sa mundo","Magbahagi, tumuklas, makipag-chat at makipagkaibigan sa buong mundo.","Magpatuloy sa Google","Gumawa ng account","Mag-log in","Tuklasin ang AI","Makipagkilala sa mga kaibigan","Magbahagi ng video","Galugarin ang mundo","Wika"],
+["বাংলা","bn","বিশ্বের সাথে যুক্ত হোন","সারা বিশ্বে শেয়ার করুন, আবিষ্কার করুন, কথা বলুন এবং নতুন বন্ধু বানান।","Google দিয়ে চালিয়ে যান","অ্যাকাউন্ট তৈরি করুন","লগ ইন করুন","AI আবিষ্কার করুন","বন্ধুদের সাথে দেখা করুন","ভিডিও শেয়ার করুন","বিশ্ব অন্বেষণ করুন","ভাষা"],
+["తెలుగు","te","ప్రపంచంతో కనెక్ట్ అవ్వండి","ప్రపంచవ్యాప్తంగా షేర్ చేయండి, కనుగొనండి, చాట్ చేయండి మరియు కొత్త స్నేహితులను చేసుకోండి.","Google తో కొనసాగించు","ఖాతా సృష్టించు","లాగిన్","AI కనుగొనండి","స్నేహితులను కలవండి","వీడియోలను షేర్ చేయండి","ప్రపంచాన్ని అన్వేషించండి","భాష"],
+["தமிழ்","ta","உலகத்துடன் இணையுங்கள்","உலகம் முழுவதும் பகிருங்கள், கண்டறியுங்கள், அரட்டையடியுங்கள், புதிய நண்பர்களை உருவாக்குங்கள்.","Google உடன் தொடரவும்","கணக்கை உருவாக்கவும்","உள்நுழைக","AI ஐ கண்டறியவும்","நண்பர்களை சந்தியுங்கள்","வீடியோக்களை பகிரவும்","உலகத்தை ஆராயுங்கள்","மொழி"],
+["मराठी","mr","जगाशी कनेक्ट व्हा","जगभर शेअर करा, शोधा, गप्पा मारा आणि नवीन मित्र बनवा.","Google सह सुरू ठेवा","खाते तयार करा","लॉग इन करा","AI शोधा","मित्रांना भेटा","व्हिडिओ शेअर करा","जग एक्सप्लोर करा","भाषा"],
+["ਪੰਜਾਬੀ","pa","ਦੁਨੀਆ ਨਾਲ ਜੁੜੋ","ਦੁਨੀਆ ਭਰ ਵਿੱਚ ਸਾਂਝਾ ਕਰੋ, ਖੋਜੋ, ਗੱਲ ਕਰੋ ਅਤੇ ਨਵੇਂ ਦੋਸਤ ਬਣਾਓ।","Google ਨਾਲ ਜਾਰੀ ਰੱਖੋ","ਖਾਤਾ ਬਣਾਓ","ਲੌਗ ਇਨ ਕਰੋ","AI ਖੋਜੋ","ਦੋਸਤਾਂ ਨੂੰ ਮਿਲੋ","ਵੀਡੀਓ ਸਾਂਝੇ ਕਰੋ","ਦੁਨੀਆ ਦੀ ਪੜਚੋਲ ਕਰੋ","ਭਾਸ਼ਾ"],
+["ગુજરાતી","gu","દુનિયા સાથે જોડાઓ","સમગ્ર વિશ્વમાં શેર કરો, શોધો, ચેટ કરો અને નવા મિત્રો બનાવો.","Google સાથે ચાલુ રાખો","એકાઉન્ટ બનાવો","લૉગ ઇન કરો","AI શોધો","મિત્રોને મળો","વિડિઓ શેર કરો","દુનિયા અન્વેષણ કરો","ભાષા"],
+["اردو","ur","دنیا سے جڑیں","پوری دنیا میں شیئر کریں، دریافت کریں، بات کریں اور نئے دوست بنائیں۔","Google کے ساتھ جاری رکھیں","اکاؤنٹ بنائیں","لاگ ان کریں","AI دریافت کریں","دوستوں سے ملیں","ویڈیوز شیئر کریں","دنیا کو دریافت کریں","زبان"],
+["فارسی","fa","به جهان وصل شو","در سراسر جهان به اشتراک بگذار، کشف کن، گفتگو کن و دوستان جدید پیدا کن.","ادامه با Google","ساخت حساب","ورود","کشف هوش مصنوعی","ملاقات با دوستان","اشتراک ویدیو","کاوش جهان","زبان"],
+["עברית","he","התחבר לעולם","שתף, גלה, שוחח והכר חברים חדשים בכל העולם.","המשך עם Google","צור חשבון","התחבר","גלה AI","הכר חברים","שתף סרטונים","חקור את העולם","שפה"],
+["Kurdî","ku","Bi cîhanê ve girêde","Li seranserê cîhanê parve bike, kifş bike, bipeyive û hevalên nû çêbike.","Bi Google re berdewam bike","Hesabek çêbike","Têkeve","AI kifş bike","Hevalan bibîne","Vîdyoyan parve bike","Cîhanê bigere","Ziman"],
+["Afrikaans","af","Verbind met die wêreld","Deel, ontdek, gesels en maak nuwe vriende regoor die wêreld.","Gaan voort met Google","Skep 'n rekening","Meld aan","Ontdek KI","Ontmoet vriende","Deel video's","Verken die wêreld","Taal"],
+["Català","ca","Connecta't al món","Comparteix, descobreix, xateja i fes nous amics arreu del món.","Continua amb Google","Crea un compte","Inicia sessió","Descobreix la IA","Coneix amics","Comparteix vídeos","Explora el món","Idioma"],
+["Română","ro","Conectează-te la lume","Distribuie, descoperă, conversează și fă-ți prieteni noi în toată lumea.","Continuă cu Google","Creează un cont","Autentificare","Descoperă AI","Întâlnește prieteni","Distribuie videoclipuri","Explorează lumea","Limbă"],
+["Čeština","cs","Spojte se se světem","Sdílejte, objevujte, chatujte a poznávejte nové přátele po celém světě.","Pokračovat s Google","Vytvořit účet","Přihlásit se","Objevit AI","Potkat přátele","Sdílet videa","Prozkoumat svět","Jazyk"],
+["Magyar","hu","Kapcsolódj a világhoz","Oszd meg, fedezd fel, csevegj és szerezz új barátokat szerte a világon.","Folytatás Google-lal","Fiók létrehozása","Bejelentkezés","Fedezd fel a MI-t","Ismerkedj meg barátokkal","Ossz meg videókat","Fedezd fel a világot","Nyelv"],
+["Svenska","sv","Anslut till världen","Dela, upptäck, chatta och skaffa nya vänner över hela världen.","Fortsätt med Google","Skapa konto","Logga in","Upptäck AI","Träffa vänner","Dela videor","Utforska världen","Språk"],
+["Dansk","da","Forbind dig til verden","Del, opdag, chat og få nye venner over hele verden.","Fortsæt med Google","Opret konto","Log ind","Opdag AI","Mød venner","Del videoer","Udforsk verden","Sprog"],
+["Suomi","fi","Yhdistä maailmaan","Jaa, löydä, keskustele ja hanki uusia ystäviä ympäri maailmaa.","Jatka Googlella","Luo tili","Kirjaudu","Löydä tekoäly","Tapaa ystäviä","Jaa videoita","Tutki maailmaa","Kieli"],
+["Norsk","no","Koble deg til verden","Del, oppdag, chat og få nye venner over hele verden.","Fortsett med Google","Opprett konto","Logg inn","Oppdag KI","Møt venner","Del videoer","Utforsk verden","Språk"],
+["Ελληνικά","el","Συνδέσου με τον κόσμο","Μοιράσου, ανακάλυψε, συνομιλήσε και κάνε νέους φίλους σε όλο τον κόσμο.","Συνέχεια με Google","Δημιουργία λογαριασμού","Σύνδεση","Ανακάλυψε την AI","Γνώρισε φίλους","Μοιράσου βίντεο","Εξερεύνησε τον κόσμο","Γλώσσα"],
+["မြန်မာ","my","ကမ္ဘာနဲ့ ချိတ်ဆက်ပါ","ကမ္ဘာတစ်ဝှမ်းမှာ မျှဝေပါ၊ ရှာဖွေပါ၊ စကားပြောပြီး မိတ်ဆွေအသစ်တွေ လုပ်ပါ။","Google နဲ့ ဆက်လုပ်ပါ","အကောင့်ဖွင့်ပါ","ဝင်ပါ","AI ကို ရှာပါ","မိတ်ဆွေတွေနဲ့ တွေ့ပါ","ဗီဒီယိုမျှဝေပါ","ကမ္ဘာကို စူးစမ်းပါ","ဘာသာစကား"],
+["ខ្មែរ","km","ភ្ជាប់ទៅពិភពលោក","ចែករំលែក រកឃើញ ជជែក និងបង្កើតមិត្តថ្មីនៅទូទាំងពិភពលោក។","បន្តជាមួយ Google","បង្កើតគណនី","ចូល","ស្វែងរក AI","ជួបមិត្តភក្តិ","ចែករំលែកវីដេអូ","រុករកពិភពលោក","ភាសា"],
+["ລາວ","lo","ເຊື່ອມຕໍ່ກັບໂລກ","ແບ່ງປັນ, ຄົ້ນພົບ, ສົນທະນາ ແລະ ສ້າງໝູ່ໃໝ່ທົ່ວໂລກ.","ສືບຕໍ່ກັບ Google","ສ້າງບັນຊີ","ເຂົ້າສູ່ລະບົບ","ຄົ້ນພົບ AI","ພົບໝູ່","ແບ່ງປັນວິດີໂອ","ສຳຫຼວດໂລກ","ພາສາ"],
+["नेपाली","ne","संसारसँग जोडिनुहोस्","संसारभरि सेयर गर्नुहोस्, पत्ता लगाउनुहोस्, कुरा गर्नुहोस् र नयाँ साथी बनाउनुहोस्।","Google सँग जारी राख्नुहोस्","खाता बनाउनुहोस्","लग इन गर्नुहोस्","AI पत्ता लगाउनुहोस्","साथीहरूलाई भेट्नुहोस्","भिडियो सेयर गर्नुहोस्","संसार अन्वेषण गर्नुहोस्","भाषा"],
+["සිංහල","si","ලෝකය සමඟ සම්බන්ධ වන්න","ලොව පුරා බෙදාගන්න, සොයන්න, කතා කරන්න සහ අලුත් මිතුරන් හදන්න.","Google සමඟ ඉදිරියට යන්න","ගිණුමක් සාදන්න","ඇතුළු වන්න","AI සොයන්න","මිතුරන් හමුවන්න","වීඩියෝ බෙදාගන්න","ලෝකය ගවේෂණය කරන්න","භාෂාව"],
+["తెలుగు","te","ప్రపంచంతో కనెక్ట్ అవ్వండి","ప్రపంచవ్యాప్తంగా షేర్ చేయండి, కనుగొనండి, చాట్ చేయండి మరియు కొత్త స్నేహితులను చేసుకోండి.","Google తో కొనసాగించు","ఖాతా సృష్టించు","లాగిన్","AI కనుగొనండి","స్నేహితులను కలవండి","వీడియోలను షేర్ చేయండి","ప్రపంచాన్ని అన్వేషించండి","భాష"]
+];
+function showLangs(filter=""){const c=document.getElementById('listLang');c.innerHTML="";LANGS.filter(l=>l[0].toLowerCase().includes(filter.toLowerCase())).forEach(l=>{const d=document.createElement('div');d.className='langOpt';d.textContent=l[0];d.onclick=()=>setLang(l);c.appendChild(d);});}
+function filterLang(){showLangs(document.getElementById('searchLang').value);}
+function setLang(l){document.getElementById('langLabel').textContent=l[0];document.getElementById('t1').innerHTML=l[2];document.getElementById('t2').textContent=l[3];document.getElementById('t3').textContent='G '+l[4];document.getElementById('t4').textContent=l[5];document.getElementById('t5').textContent=l[6];document.getElementById('f1').textContent=l[7];document.getElementById('f2').textContent=l[8];document.getElementById('f3').textContent=l[9];document.getElementById('f4').textContent=l[10];document.getElementById('langs').style.display='none';localStorage.setItem('fasomind_lang',l[1]);}
+showLangs();
+</script>
+</body>
+</html><div style="text-align:right"><select onchange="alert('Langue choisie : '+this.value)" style="padding:8px 12px;border-radius:99px;background:rgba(255,255,255,.2);color:white;border:1px solid white;font-size:15px"><option>🌐 Langue</option><option>Français</option><option>English</option><option>Mooré</option><option>Dioula / Bambara</option><option>Fulfuldé</option><option>Hausa</option><option>Yorùbá</option><option>Igbo</option><option>Lingala</option><option>Wolof</option><option>Swahili</option><option>العربية</option><option>中文</option><option>हिन्दी</option><option>Español</option><option>Português</option><option>Deutsch</option><option>Italiano</option><option>Русский</option><option>Türkçe</option><option>日本語</option><option>한국어</option><option>বাংলা</option><option>اردو</option><option>فارسی</option></select></div>
